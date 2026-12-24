@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cutcheck"
+version = "0.1.0"
+description = "CRISPR amplikon okuma (FASTQ/FASTA) düzenleme verimi ve indel analiz aracı."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = [
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+cutcheck = "cutcheck:main"
+
+[tool.setuptools]
+py-modules = ["cutcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+addopts = "-v"
